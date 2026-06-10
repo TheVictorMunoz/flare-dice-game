@@ -1,0 +1,20 @@
+{
+  "name": "flare-dice-contract",
+  "version": "1.0.0",
+  "description": "FlareDice smart contract — HIGH/LOW dice game on Flare Network",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:gas": "REPORT_GAS=true hardhat test",
+    "deploy:coston2": "hardhat run scripts/deploy.ts --network coston2",
+    "deploy:flare": "hardhat run scripts/deploy.ts --network flare",
+    "clean": "hardhat clean"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0",
+    "dotenv": "^16.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}

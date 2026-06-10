@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# env / secrets
+.env
+.env.local
+.env.*.local
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# hardhat
+artifacts/
+cache/
+typechain-types/
+
+# misc
+.DS_Store
+*.log

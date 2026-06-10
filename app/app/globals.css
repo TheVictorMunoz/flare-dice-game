@@ -1,0 +1,195 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #050508;
+  --color-primary: #e8491d;
+  --color-secondary: #ff6b35;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f1f5f9;
+  --muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--bg-primary);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: #050508;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(232, 73, 29, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(255, 107, 53, 0.04) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 73, 29, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 73, 29, 0.7);
+}
+
+/* Selection */
+::selection {
+  background: rgba(232, 73, 29, 0.3);
+  color: #f1f5f9;
+}
+
+/* 3D Dice Styles */
+.dice-scene {
+  perspective: 600px;
+  width: 160px;
+  height: 160px;
+}
+
+.dice-cube {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s;
+}
+
+.dice-cube.rolling {
+  animation: diceRoll 1.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.dice-face {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: #0f0f14;
+  border: 2px solid rgba(232, 73, 29, 0.6);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 18px;
+  gap: 4px;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(232, 73, 29, 0.15);
+}
+
+.dice-face.active {
+  border-color: rgba(232, 73, 29, 0.9);
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(232, 73, 29, 0.4);
+}
+
+/* Face positions */
+.face-front  { transform: rotateY(0deg)   translateZ(80px); }
+.face-back   { transform: rotateY(180deg) translateZ(80px); }
+.face-right  { transform: rotateY(90deg)  translateZ(80px); }
+.face-left   { transform: rotateY(-90deg) translateZ(80px); }
+.face-top    { transform: rotateX(90deg)  translateZ(80px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+.dice-dot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f8f8f8, #d0d0d0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.dice-dot-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+/* RainbowKit overrides */
+[data-rk] {
+  --rk-colors-accentColor: #e8491d !important;
+  --rk-colors-accentColorForeground: white !important;
+  --rk-colors-modalBackground: #0f0f14 !important;
+  --rk-colors-modalBorder: rgba(255, 255, 255, 0.08) !important;
+  --rk-colors-modalText: #f1f5f9 !important;
+  --rk-colors-modalTextSecondary: #64748b !important;
+  --rk-colors-connectButtonBackground: rgba(232, 73, 29, 0.15) !important;
+  --rk-colors-connectButtonText: #f1f5f9 !important;
+  --rk-colors-connectButtonInnerBackground: rgba(255, 255, 255, 0.06) !important;
+}
+
+@keyframes diceRoll {
+  0%   { transform: rotateX(0deg)   rotateY(0deg)   rotateZ(0deg); }
+  20%  { transform: rotateX(180deg) rotateY(90deg)  rotateZ(45deg); }
+  40%  { transform: rotateX(360deg) rotateY(270deg) rotateZ(90deg); }
+  60%  { transform: rotateX(540deg) rotateY(180deg) rotateZ(180deg); }
+  80%  { transform: rotateX(620deg) rotateY(320deg) rotateZ(260deg); }
+  100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1a1a2e 25%, #2a2a3e 50%, #1a1a2e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes flash-green {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+  100% { box-shadow: 0 0 40px 20px rgba(34,197,94,0); }
+}
+
+@keyframes flash-red {
+  0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+  100% { box-shadow: 0 0 40px 20px rgba(239,68,68,0); }
+}
+
+.flash-win { animation: flash-green 0.6s ease-out; }
+.flash-lose { animation: flash-red 0.6s ease-out; }
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(232, 73, 29, 0.3); }
+  50%       { box-shadow: 0 0 50px rgba(232, 73, 29, 0.8); }
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Mobile polish */
+html { scroll-behavior: smooth; }
+button { min-height: 44px; }
+
+/* Hide scrollbar on mobile leaderboard */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
